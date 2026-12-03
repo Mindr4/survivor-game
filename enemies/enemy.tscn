@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bbstnysqrox0h"]
+
+[ext_resource type="Texture2D" uid="uid://cpfpmul8t8fw1" path="res://icon.svg" id="1_a6vjd"]
+[ext_resource type="Script" uid="uid://dvijqc0jvwimg" path="res://spinner.gd" id="2_07tka"]
+[ext_resource type="PackedScene" uid="uid://calpntmwpuwqs" path="res://player/player.tscn" id="3_3t1x0"]
+[ext_resource type="Script" uid="uid://o4jbu6sbpbxt" path="res://enemies/enemy.gd" id="4_epsnb"]
+[ext_resource type="Texture2D" uid="uid://6apc3vrbe5yw" path="res://player/Player.png" id="5_07tka"]
+
+[node name="Main" type="Node2D" unique_id=748252046]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1899546503]
+modulate = Color(0.35, 0.31849998, 0.330575, 1)
+texture_repeat = 2
+texture = ExtResource("1_a6vjd")
+region_enabled = true
+region_rect = Rect2(0, 0, 4000, 4000)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=601811519]
+position = Vector2(576, 324)
+texture = ExtResource("1_a6vjd")
+script = ExtResource("2_07tka")
+
+[node name="Player" parent="." unique_id=1538314678 instance=ExtResource("3_3t1x0")]
+
+[node name="Enemy" type="CharacterBody2D" parent="." unique_id=629426589]
+script = ExtResource("4_epsnb")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy" unique_id=1356355323]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(2, 2)
+texture = ExtResource("5_07tka")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=2027498530]

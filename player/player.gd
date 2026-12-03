@@ -17,3 +17,4 @@ func _physics_process(_delta: float) -> void:
 		sprite.play("run")
 	velocity = direction * speed
 	move_and_slide()
+ 
