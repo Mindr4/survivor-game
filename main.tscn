@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://d0lwif3ht5cf4"]
+
+[ext_resource type="Texture2D" uid="uid://cpfpmul8t8fw1" path="res://icon.svg" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://dvijqc0jvwimg" path="res://spinner.gd" id="2_0xm2m"]
+
+[node name="Main" type="Node2D" unique_id=748252046]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=601811519]
+position = Vector2(576, 324)
+texture = ExtResource("1_ig7tw")
+script = ExtResource("2_0xm2m")
