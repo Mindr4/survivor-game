@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://calpntmwpuwqs" path="res://player/player.tscn" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://o4jbu6sbpbxt" path="res://enemies/enemy.gd" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://6apc3vrbe5yw" path="res://player/Player.png" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://bftmarl4bn5c5" path="res://enemies/enemy_spawner.gd" id="6_272bh"]
+[ext_resource type="PackedScene" uid="uid://bbstnysqrox0h" path="res://enemies/enemy.tscn" id="7_5vw27"]
 
 [node name="Main" type="Node2D" unique_id=748252046]
 
@@ -31,3 +33,12 @@ scale = Vector2(2, 2)
 texture = ExtResource("5_lquwl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=2027498530]
+
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=1674784162]
+script = ExtResource("6_272bh")
+enemy_scene = ExtResource("7_5vw27")
+
+[node name="Timer" type="Timer" parent="EnemySpawner" unique_id=847284303]
+autostart = true
+
+[connection signal="timeout" from="EnemySpawner/Timer" to="EnemySpawner" method="_on_timer_timeout"]

@@ -11,7 +11,9 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	var direction := (player.global_position - global_position)
+	if player == null:
+		return
+	var direction := (player.global_position - global_position).normalized()
 	velocity = direction * speed
 	move_and_slide()
 	if direction.x < 0:
