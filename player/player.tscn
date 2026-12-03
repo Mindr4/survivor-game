@@ -14,3 +14,7 @@ texture = ExtResource("2_g1dw6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1788144664]
 shape = SubResource("CircleShape2D_0ebyw")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=766730852]
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0

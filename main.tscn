@@ -2,23 +2,20 @@
 
 [ext_resource type="Texture2D" uid="uid://cpfpmul8t8fw1" path="res://icon.svg" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://dvijqc0jvwimg" path="res://spinner.gd" id="2_0xm2m"]
-[ext_resource type="Script" uid="uid://bxkxqi8gmpudv" path="res://player/player.gd" id="3_h2yge"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_0ebyw"]
+[ext_resource type="PackedScene" uid="uid://calpntmwpuwqs" path="res://player/player.tscn" id="3_h2yge"]
 
 [node name="Main" type="Node2D" unique_id=748252046]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1899546503]
+modulate = Color(0.35, 0.31849998, 0.330575, 1)
+texture_repeat = 2
+texture = ExtResource("1_ig7tw")
+region_enabled = true
+region_rect = Rect2(0, 0, 4000, 4000)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=601811519]
 position = Vector2(576, 324)
 texture = ExtResource("1_ig7tw")
 script = ExtResource("2_0xm2m")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1476477065]
-script = ExtResource("3_h2yge")
-
-[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=140118261]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_ig7tw")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=976859127]
-shape = SubResource("CircleShape2D_0ebyw")
+[node name="Player" parent="." unique_id=1538314678 instance=ExtResource("3_h2yge")]
