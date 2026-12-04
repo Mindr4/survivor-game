@@ -21,6 +21,7 @@ texture = ExtResource("1_ig7tw")
 script = ExtResource("2_0xm2m")
 
 [node name="Player" parent="." unique_id=1538314678 instance=ExtResource("3_h2yge")]
+collision_layer = 2
 
 [node name="EnemySpawner" type="Node2D" parent="." unique_id=1674784162]
 script = ExtResource("6_272bh")

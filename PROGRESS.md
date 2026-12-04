@@ -9,8 +9,9 @@
 - 1.4 AnimatedSprite2D, idle/run animations, play()
 - 2.1 Enemy scene, chase player, groups
 - 2.2 Camera bug fixed, added spawner with timer and a difficulty ramp
+- 2.3 Collision layers, player HP and damage
 
 ## Next
-- 2.3 Collision layers, player HP and damage
+- 2.4 Auto-firing projectile + enemy HP and death
 
 ## Bugs / TODO
