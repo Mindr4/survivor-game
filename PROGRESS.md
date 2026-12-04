@@ -8,9 +8,9 @@
 - 1.3 Own pixel art sprite (Pixelorama), Nearest filter, flip_h by direction (@onready, $)
 - 1.4 AnimatedSprite2D, idle/run animations, play()
 - 2.1 Enemy scene, chase player, groups
+- 2.2 Camera bug fixed, added spawner with timer and a difficulty ramp
 
 ## Next
-- 2.2 Enemy spawner with timer
+- 2.3 Collision layers, player HP and damage
 
 ## Bugs / TODO
-- (kol kas nėra)

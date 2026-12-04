@@ -3,8 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://cpfpmul8t8fw1" path="res://icon.svg" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://dvijqc0jvwimg" path="res://spinner.gd" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://calpntmwpuwqs" path="res://player/player.tscn" id="3_h2yge"]
-[ext_resource type="Script" uid="uid://o4jbu6sbpbxt" path="res://enemies/enemy.gd" id="4_1bvp3"]
-[ext_resource type="Texture2D" uid="uid://6apc3vrbe5yw" path="res://player/Player.png" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://bftmarl4bn5c5" path="res://enemies/enemy_spawner.gd" id="6_272bh"]
 [ext_resource type="PackedScene" uid="uid://bbstnysqrox0h" path="res://enemies/enemy.tscn" id="7_5vw27"]
 
@@ -23,16 +21,6 @@ texture = ExtResource("1_ig7tw")
 script = ExtResource("2_0xm2m")
 
 [node name="Player" parent="." unique_id=1538314678 instance=ExtResource("3_h2yge")]
-
-[node name="Enemy" type="CharacterBody2D" parent="." unique_id=629426589]
-script = ExtResource("4_1bvp3")
-
-[node name="Sprite2D" type="Sprite2D" parent="Enemy" unique_id=1356355323]
-modulate = Color(1, 0, 0, 1)
-scale = Vector2(2, 2)
-texture = ExtResource("5_lquwl")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=2027498530]
 
 [node name="EnemySpawner" type="Node2D" parent="." unique_id=1674784162]
 script = ExtResource("6_272bh")
