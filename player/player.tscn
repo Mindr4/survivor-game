@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bxkxqi8gmpudv" path="res://player/player.gd" id="1_rkbax"]
 [ext_resource type="Texture2D" uid="uid://chtiqsy76n7qc" path="res://player/Player_IDLE.png" id="2_g1dw6"]
 [ext_resource type="Texture2D" uid="uid://yhd301p3vjn4" path="res://player/Player_RUN.png" id="3_yw30f"]
+[ext_resource type="Script" uid="uid://b0cdj0yofo5cf" path="res://weapons/weapon.gd" id="4_qjkh3"]
+[ext_resource type="PackedScene" uid="uid://cehmubatue3r" path="res://weapons/bullet.tscn" id="5_g6k8r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qjkh3"]
 atlas = ExtResource("2_g1dw6")
@@ -81,10 +83,10 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0ebyw"]
-radius = 17.716911
+radius = 30.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o34w7"]
-radius = 18.0
+radius = 35.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1538314678 groups=["player"]]
 script = ExtResource("1_rkbax")
@@ -97,7 +99,6 @@ animation = &"run"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1788144664]
 position = Vector2(4, 2)
-scale = Vector2(3, 3)
 shape = SubResource("CircleShape2D_0ebyw")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=766730852]
@@ -119,3 +120,14 @@ offset_right = 8.0
 offset_bottom = 60.0
 fill_mode = 2
 show_percentage = false
+
+[node name="Weapon" type="Node2D" parent="." unique_id=193108048]
+visibility_layer = 2
+script = ExtResource("4_qjkh3")
+bullet_scene = ExtResource("5_g6k8r")
+
+[node name="Timer" type="Timer" parent="Weapon" unique_id=635884584]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="Weapon/Timer" to="Weapon" method="timeout"]

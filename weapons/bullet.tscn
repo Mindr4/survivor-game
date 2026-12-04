@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cehmubatue3r"]
+
+[ext_resource type="Script" uid="uid://d4d0rveqjdfn0" path="res://weapons/bullet.gd" id="1_l3ktd"]
+[ext_resource type="Texture2D" uid="uid://cpfpmul8t8fw1" path="res://icon.svg" id="2_6j2x7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0ebyw"]
+radius = 8.0
+
+[node name="Bullet" type="Area2D" unique_id=2045802085]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_l3ktd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1349685891]
+modulate = Color(1, 1, 0, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_6j2x7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=272400173]
+scale = Vector2(0.1, 0.1)
+shape = SubResource("CircleShape2D_0ebyw")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1356563507]
+
+[connection signal="body_entered" from="." to="." method="body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="screen_exited"]
